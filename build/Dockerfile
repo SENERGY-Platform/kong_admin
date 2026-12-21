@@ -8,7 +8,7 @@ RUN git log -1 --oneline > version.txt
 WORKDIR /go/src/app/cmd
 RUN CGO_ENABLED=0 GOOS=linux go build -o ../app
 
-FROM alpine:3.24 AS prod
+FROM alpine:3.25 AS prod
 WORKDIR /root
 
 COPY --from=builder /go/src/app/app .
